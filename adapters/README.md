@@ -3,7 +3,11 @@
 Provider adapters are thin, provider-specific entry points to the shared
 [agent operating model](../agents/operating-model.md), applicable project
 context, and governance. They must not duplicate canonical engineering policy.
-No provider adapter has been implemented or verified in this baseline.
+No provider adapter has been implemented or verified in this baseline. A
+working provider adapter is not required for HPA-approved AI-EOS v1, which is
+a provider-independent documentation and governance baseline. Adapter work is
+deferred, not permanently prohibited, and may be considered later when a
+concrete need justifies selecting and validating a provider surface.
 
 Candidate official documentation:
 

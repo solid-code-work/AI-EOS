@@ -23,9 +23,27 @@ which governs the AI-EOS project itself.
   [ADR-0002](decisions/ADR-0002-human-project-authority.md). Separate proposed
   roles remain unassigned.
 - The Low / Elevated / High risk model is approved by
-  [ADR-0003](decisions/ADR-0003-risk-model-approval.md). The security
-  approver remains unassigned; work requiring security approval remains
-  blocked until an authorized security approver is established.
+  [ADR-0003](decisions/ADR-0003-risk-model-approval.md).
+  [ADR-0006](decisions/ADR-0006-universal-operating-modes-and-assurance.md)
+  prospectively supersedes the universal independent-review gate and blanket
+  High-tier approvals triggered solely by the High label. Actual security
+  decisions, material architecture decisions, and Elevated material-design
+  approvals retain their existing requirements. The security approver remains
+  unassigned; work requiring security approval remains blocked until an
+  authorized security approver is established.
+- Individual, Collaborative, and Enterprise are first-class operating modes.
+  Verification is required for every engineering task and must record actual
+  Passed, Failed, Skipped, or Inconclusive outcomes and evidence.
+- **HPA-approved AI-EOS v1 scope (2026-12-19):** AI-EOS v1 is a
+  provider-independent documentation and governance baseline. A working
+  provider adapter, automation, CI gate, schema, Framework package, and pilot
+  are not required for v1. These items are deferred, not permanently
+  prohibited, and may be considered later when a concrete need justifies them.
+  This scope approval does not update ADR-0004's designated snapshot or
+  authorize preparation or promotion of an updated controlled baseline. A
+  Framework pilot, updated controlled-baseline designation or promotion, and
+  release remain separate future decisions requiring explicit HPA
+  authorization.
 - No programming language, runtime, package manager, Framework package,
   distribution mechanism, automated gate, or provider adapter is selected.
 - No build or test command is currently specified. Documentation links and
@@ -48,27 +66,56 @@ decision, rationale, approval, affected scope, and any superseded decision.
 
 1. Establish the documentation baseline and resolve the authority and
    governance decisions below.
-2. Before starting a controlled pilot, obtain human designation and approval
-   of the trusted instruction baseline and satisfy the other prerequisites
-   below. Then pilot a bounded task using the operating and governance model.
-3. Validate provider entry points on selected surfaces before adding adapters.
-4. Add machine-readable configuration and validation only for a demonstrated
-   need; define a versioned schema and explicit compatibility rules first.
-5. Define Framework package boundaries and consumer guidance when packages
-   exist; test reuse in another project and decide how to version distribution.
+2. A controlled pilot is not part of or required for AI-EOS v1. Before any
+   separately authorized pilot, satisfy all applicable ADR-0004
+   operational-readiness prerequisites. Under ADR-0006, pilot independent
+   review is required only when risk or applicable obligations require it.
+   All other applicable ADR-0004 prerequisites, including any required
+   security approval, remain.
+3. If a concrete need later justifies a provider adapter, select its product
+   surface and version, then validate its entry points before adoption.
+4. Consider machine-readable configuration, schemas, automation, CI gates,
+   and validation only for a demonstrated need; define versioning and
+   compatibility rules first. They are not v1 requirements.
+5. Define Framework package boundaries and consumer guidance when a concrete
+   need exists; test reuse in another project and decide how to version
+   distribution. Framework packages and pilots are not v1 requirements.
 
 ## Human decisions still required
 
 - Determine whether and how to assign the separate proposed roles, including
   the global standards owner and security approver.
-- Durable task-record and evidence locations, access controls, and retention.
-- Designate and approve the exact trusted instruction baseline and its
-  protected provenance and snapshot location.
-- Initial provider products and surfaces, plus adapter validation criteria.
+- **Authoritative evidence-store status:** On 2026-12-19, the HPA selected the
+  existing private GitHub repository
+  [`solid-code-work/AI-EOS-Controlled-Baselines`](https://github.com/solid-code-work/AI-EOS-Controlled-Baselines)
+  as the intended location and personally confirmed control of the GitHub
+  owner account `solid-code-work`, administrative access, and an expectation
+  to maintain that access.
+  This is an HPA-confirmed assertion, not an independently verified technical
+  fact. It does not establish organizational authority, collaborator or team
+  permissions, account-recovery arrangements, or operational readiness. The
+  current readiness verdict remains **FAIL**: the repository is not approved
+  for authoritative evidence use. Branch protection and rulesets, collaborator
+  access, retention and disposition, backup and recovery, and integrity and
+  approval mechanisms remain unverified. Verify access and restricted-evidence
+  handling, integrity controls, backup and recovery, and project-closure and
+  disposition arrangements before relying on the repository. ADR-0005's
+  seven-year default after project closure remains approved, subject to
+  stricter applicable requirements; these implementation decisions do not
+  change that period.
+- Confirm protected provenance and snapshot arrangements for the exact v1
+  trusted-instruction candidate designated in ADR-0004; its protection remains
+  unverified. No updated operational baseline has been designated or approved
+  by this documentation alignment.
+- Provider products and surfaces, plus adapter validation criteria, if a
+  concrete need justifies a working adapter; these are deferred, not v1
+  requirements.
 - Standards versioning and distribution for consuming projects.
 - Framework package boundaries and expected consumers.
-- Available repository protections and CI controls.
-- How to obtain independent review when a separate reviewer is unavailable.
+- Available repository protections for a future controlled-baseline process;
+  CI gates are not required for v1.
+- How to obtain independent review when it is required by risk or applicable
+  obligations and a separate reviewer is unavailable.
 
 These unresolved decisions are not implicitly approved by approving the
 architecture. Until an authorized human resolves a decision required for a
